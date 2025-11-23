@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para alguien especial</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #fef7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 10px;
+    }
+    .card {
+      background: white;
+      padding: 25px 35px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 90%; width: 90%; box-sizing: border-box;
+    }
+    h1 {
+      font-size: 22px;
+      color: #e6739f;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #ffb3ca;
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #e697b4;
+    }
+      /* Animación suave de entrada */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animación latido suave */
+    @keyframes heartbeat {
+      0% { transform: scale(1); }}
+
+    body { animation: fadeIn 1s ease-out; }
+    .card { animation: fadeIn 1.4s ease-out; }
+    .btn:hover { animation: heartbeat 0.8s ease-in-out infinite; }
+
+    /* Mensaje con fade */
+    .fade {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+        .fade.show {
+      opacity: 1;
+    }
+    .heart {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 8px;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+      /* Botón flotante de WhatsApp */
+    .floating-btn {
+      animation: popIn 0.6s ease-out, heartbeat 1s ease-in-out infinite, glow 4s ease-in-out infinite, blink 6s ease-in-out infinite;
+      box-shadow: 0 0 12px rgba(37,211,102,0.6), 0 0 20px rgba(37,211,102,0.4);
+      animation: popIn 0.6s ease-out, heartbeat 1s ease-in-out infinite, glow 2s ease-in-out infinite;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+
+    .floating-btn:hover {
+      background: #1ebe5d;
+      transform: scale(1.08);
+      transition: 0.2s;
+    }
+
+      /* Animación pop de aparición */
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .floating-btn {
+      animation: popIn 0.6s ease-out, heartbeat 1s ease-in-out infinite;
+    }
+      /* Animación de brillo suave */
+    @keyframes glow {
+      0% { box-shadow: 0 0 8px rgba(255,105,180,0.3), 0 0 14px rgba(255,182,193,0.3); }
+      25% { box-shadow: 0 0 16px rgba(0,255,127,0.6), 0 0 26px rgba(144,238,144,0.5); }
+      50% { box-shadow: 0 0 22px rgba(30,144,255,0.7), 0 0 32px rgba(135,206,250,0.5); }
+      75% { box-shadow: 0 0 16px rgba(255,165,0,0.6), 0 0 26px rgba(255,218,185,0.5); }
+      100% { box-shadow: 0 0 8px rgba(255,105,180,0.3), 0 0 14px rgba(255,182,193,0.3); }
+    }
+      /* Parpadeo suave ocasional */
+    @keyframes blink {
+      0%, 95% { opacity: 1; }
+      97% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌸 Para una persona que transmite buena vibra ✨ 🌸</h1>
+    <p>Un pequeño detalle para ti 😊</p>
+    <p>A veces, conocer a alguien puede endulzar la semana sin que esa persona lo sepa.</p>
+    <a class="btn" href="#mensaje" onclick="mostrar()">Haz clic aquí</a>
+        <p id="mensaje" class="fade"><span class="heart">❤</span><br>Me encantaría conocerte un poquito más ✨</p>
+  </div>
+
+  <script>
+    function mostrar() {
+      const msg = document.getElementById('mensaje');
+      msg.classList.add('show');
+    }
+  </script>
+  <audio id="music" autoplay loop style="display:none;">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+  <a href="https://wa.me/51937389454?text=Hola%20👋" class="floating-btn">💬</a>
+</body>
+</html>
